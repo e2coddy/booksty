@@ -1,0 +1,7 @@
+project_id = "booksty"
+[functions.booksty-google-books]
+# The handler validates the actual user token using Supabase Auth, including modern signing keys.
+verify_jwt = false
+
+[functions.booksty-cloud]
+verify_jwt = false

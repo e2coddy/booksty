@@ -1,0 +1,19 @@
+// Booksty 2.1.3: optional, small authenticated catalog image relay.
+// This function NEVER reads the library, processes ZIP files or writes books.
+const origin='https://booksty.pages.dev';
+const cors={'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'authorization, apikey, content-type','Vary':'Origin','Cache-Control':'no-store'};
+const reply=(status:number,error:string)=>Response.json({error},{status,headers:cors});
+const allowed=(u:URL)=>u.protocol==='https:'&&!u.username&&!u.password&&(!u.port||u.port==='443')&&(u.hostname==='covers.openlibrary.org'||u.hostname==='archive.org'||u.hostname.endsWith('.archive.org')||u.hostname==='books.google.com'||u.hostname==='books.google.co.uk'||u.hostname==='books.googleusercontent.com'||u.hostname.endsWith('.googleusercontent.com'));
+function mime(b:Uint8Array){if(b.length<12)return null;if(b[0]===255&&b[1]===216&&b[2]===255&&b[b.length-2]===255&&b[b.length-1]===217)return 'image/jpeg';if(b[0]===137&&b[1]===80&&b[2]===78&&b[3]===71)return 'image/png';if(new TextDecoder().decode(b.subarray(0,4))==='RIFF'&&new TextDecoder().decode(b.subarray(8,12))==='WEBP')return 'image/webp';if(new TextDecoder().decode(b.subarray(0,3))==='GIF')return 'image/gif';return null;}
+Deno.serve(async(req:Request)=>{
+ if(req.headers.get('Origin')&&req.headers.get('Origin')!==origin)return reply(403,'ORIGIN_NOT_ALLOWED');
+ if(req.method==='OPTIONS')return new Response(null,{status:204,headers:cors});
+ if(req.method!=='POST')return reply(405,'METHOD_NOT_ALLOWED');
+ const auth=req.headers.get('Authorization')||''; if(!/^Bearer [\w-]+\.[\w-]+\.[\w-]+$/.test(auth))return reply(401,'SIGN_IN_REQUIRED');
+ const base=Deno.env.get('SUPABASE_URL');let key=Deno.env.get('SUPABASE_ANON_KEY');if(!key){try{key=JSON.parse(Deno.env.get('SUPABASE_PUBLISHABLE_KEYS')||'{}').default}catch{}}if(!base||!key)return reply(503,'SERVER_NOT_CONFIGURED');
+ try{
+  const user=await fetch(base+'/auth/v1/user',{headers:{apikey:key,Authorization:auth},redirect:'error',signal:AbortSignal.timeout(6000)});if(!user.ok)return reply(401,'AUTH_FAILED');const account=await user.json();if(!account.id||account.is_anonymous===true)return reply(401,'AUTH_FAILED');
+  if(!req.body)return reply(400,'INVALID_REQUEST');const rd=req.body.getReader(),parts:Uint8Array[]=[];let n=0;try{for(;;){let {done,value}=await rd.read();if(done)break;n+=value.length;if(n>4096){await rd.cancel();return reply(400,'INVALID_REQUEST')}parts.push(value)}}finally{rd.releaseLock()};let bytes=new Uint8Array(n),off=0;for(let p of parts){bytes.set(p,off);off+=p.length};let body=JSON.parse(new TextDecoder().decode(bytes));if(body?.kind!=='catalog_cover'||typeof body.url!=='string'||body.url.length>2048)return reply(400,'INVALID_REQUEST');
+  let u=new URL(body.url);for(let i=0;i<4;i++){if(!allowed(u))return reply(400,'COVER_URL_NOT_ALLOWED');let res=await fetch(u,{redirect:'manual',signal:AbortSignal.timeout(8000)});if(res.status>=300&&res.status<400&&res.headers.get('location')){await res.body?.cancel();u=new URL(res.headers.get('location')!,u);continue}if(!res.ok||!res.body)return reply(422,'COVER_DOWNLOAD_FAILED');if(Number(res.headers.get('content-length')||0)>262144){await res.body.cancel();return reply(422,'COVER_TOO_LARGE')};let chunks:Uint8Array[]=[],size=0,reader=res.body.getReader();try{for(;;){let {done,value}=await reader.read();if(done)break;size+=value.length;if(size>262144){await reader.cancel();return reply(422,'COVER_TOO_LARGE')}chunks.push(value)}}finally{reader.releaseLock()};let b=new Uint8Array(size),at=0;for(let c of chunks){b.set(c,at);at+=c.length};const type=mime(b);if(!type)return reply(422,'INVALID_COVER');return new Response(b,{status:200,headers:{...cors,'Content-Type':type,'X-Content-Type-Options':'nosniff'}})}return reply(422,'COVER_DOWNLOAD_FAILED');
+ }catch(e){return reply(422,'COVER_DOWNLOAD_FAILED')}
+});

@@ -1,0 +1,6 @@
+{
+  "appId": "com.personal.booknest",
+  "appName": "Booknest",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}

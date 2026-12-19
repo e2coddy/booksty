@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f2ff" />
+  <meta name="description" content="Booknest — твой книжный дневник" />
+  <title>Booknest — твой книжный дневник</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Petit+Formal+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="top-spacer"></div>
+    <div class="brand-lockup" aria-label="Booknest">
+      <svg class="brand-book" viewBox="0 0 100 58" aria-hidden="true"><path d="M8 9c16-5 30-2 42 8v34C36 41 22 39 8 44z"/><path d="M92 9c-16-5-30-2-42 8v34c14-10 28-12 42-7z"/><path d="M50 17v34"/></svg>
+      <div class="brand-script">Booknest</div>
+      <div class="brand-subtitle">Твой книжный дневник</div>
+    </div>
+    <svg class="lavender-sprig" viewBox="0 0 90 190" aria-hidden="true"><path d="M15 180C42 135 34 90 70 12" fill="none" stroke="#a88bdc" stroke-width="2.2"/><g fill="#bda8e8"><ellipse cx="48" cy="44" rx="7" ry="18" transform="rotate(42 48 44)"/><ellipse cx="66" cy="29" rx="7" ry="17" transform="rotate(-35 66 29)"/><ellipse cx="35" cy="77" rx="7" ry="18" transform="rotate(48 35 77)"/><ellipse cx="61" cy="66" rx="7" ry="18" transform="rotate(-38 61 66)"/><ellipse cx="24" cy="112" rx="7" ry="17" transform="rotate(52 24 112)"/><ellipse cx="51" cy="102" rx="7" ry="18" transform="rotate(-38 51 102)"/><ellipse cx="15" cy="146" rx="7" ry="16" transform="rotate(54 15 146)"/></g><g fill="#cdb9ef"><circle cx="70" cy="12" r="5"/><circle cx="77" cy="24" r="4"/><circle cx="62" cy="18" r="4"/></g></svg>
+    <div class="top-actions"><button class="icon-button" id="themeToggle" aria-label="Переключить тему">☾</button><button class="icon-button" id="settingsBtn" aria-label="Настройки">⚙</button></div>
+  </header>
+
+  <main>
+    <section id="homeView" class="home-view">
+      <label class="home-search"><span>⌕</span><input id="homeSearchInput" type="search" placeholder="Поиск по книгам..." aria-label="Поиск по книгам"></label>
+      <div class="home-tiles">
+        <button class="home-tile" data-go="library"><span class="tile-icon">▣</span><span>Мои книги</span></button>
+        <button class="home-tile" data-go="stats"><span class="tile-icon">▥</span><span>Статистика</span></button>
+        <button class="home-tile" data-go="favorites"><span class="tile-icon">☆</span><span>Избранное</span></button>
+        <button class="home-tile" data-go="profile"><span class="tile-icon">⚙</span><span>Настройки</span></button>
+      </div>
+      <section class="recent-section">
+        <div class="recent-heading"><h2>Последние книги</h2><button class="see-all" data-go="library">Все <span>→</span></button></div>
+        <div id="recentBooks" class="recent-list"></div>
+        <div id="homeEmpty" class="home-empty hidden"><span>♡</span><b>Здесь пока пусто</b><small>Добавьте первую книгу и начните своё книжное приключение!</small><button class="primary-button" id="homeAddBtn">Добавить книгу</button></div>
+      </section>
+    </section>
+
+    <section id="libraryView" class="library-view hidden">
+      <div class="page-heading"><button class="back-home" data-go="home">‹</button><div><p class="eyebrow">ТВОЯ КОЛЛЕКЦИЯ</p><h1>Мои книги</h1></div><button class="primary-button" id="addBookBtn">＋ Добавить</button></div>
+      <div class="toolbar"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Название или автор" /></label><select id="statusFilter" aria-label="Фильтр по статусу"><option value="all">Все книги</option><option value="want">Хочу прочитать</option><option value="reading">Читаю</option><option value="read">Прочитано</option><option value="paused">Отложено</option><option value="dropped">Брошено</option></select></div>
+      <div id="bookGrid" class="book-grid"></div>
+      <div id="emptyState" class="empty-state"><div class="empty-illustration">📖</div><h3>Здесь скоро появятся книги</h3><p>Добавь первую книгу — и начни собирать свою библиотеку.</p><button class="text-button" id="emptyAddBtn">Добавить первую книгу</button></div>
+    </section>
+
+    <section id="statsView" class="content-view hidden"><div class="page-heading"><button class="back-home" data-go="home">‹</button><div><p class="eyebrow">ТВОЙ ПРОГРЕСС</p><h1>Статистика</h1></div></div><div class="stats-feature"><div class="stats-ring"><strong id="statsRead">0</strong><small>книг<br>прочитано</small></div><div class="stats-numbers"><div><b id="statsTotal">0</b><span>книг в библиотеке</span></div><div><b id="statsPages">0</b><span>страниц прочитано</span></div><div><b id="statsHours">0 ч</b><span>время чтения*</span></div></div></div><p class="stats-note">* Время чтения можно будет учитывать отдельно в следующих версиях.</p></section>
+
+    <section id="favoritesView" class="content-view hidden"><div class="page-heading"><button class="back-home" data-go="home">‹</button><div><p class="eyebrow">СОХРАНЁННОЕ</p><h1>Избранное</h1></div></div><div id="favoriteBooks" class="book-grid"></div><div id="favoritesEmpty" class="empty-state"><div class="empty-illustration">♡</div><h3>Пока нет избранных книг</h3><p>Нажимай на сердечко у книги, чтобы сохранить её здесь.</p></div></section>
+
+    <section id="profileView" class="content-view hidden"><div class="page-heading"><button class="back-home" data-go="home">‹</button><div><p class="eyebrow">ТВОЁ ПРОСТРАНСТВО</p><h1>Профиль</h1></div></div><div class="profile-card"><div class="profile-avatar">B</div><div><h2>Мой Booknest</h2><p>Личный книжный дневник</p></div></div><button class="profile-row" id="profileSettingsBtn"><span>⚙</span><span><b>Настройки приложения</b><small>Оформление, резервные копии и данные</small></span><strong>›</strong></button><button class="profile-row" data-go="pet"><span>🐉</span><span><b>Мой дракончик</b><small>Уровень, страницы и аксессуары</small></span><strong>›</strong></button></section>
+
+    <section id="petView" class="pet-view hidden" aria-label="Книжный питомец"></section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Основная навигация">
+    <button class="bottom-item active" data-nav="home"><span>⌂</span><small>Главная</small></button>
+    <button class="bottom-item" data-nav="stats"><span>▥</span><small>Статистика</small></button>
+    <button class="bottom-item" data-nav="favorites"><span>♡</span><small>Избранное</small></button>
+    <button class="bottom-item" data-nav="profile"><span>♙</span><small>Профиль</small></button>
+    <button class="bottom-item pet-nav" data-nav="pet"><span>🐉</span><small>Питомец</small></button>
+  </nav>
+</div>
+
+<dialog id="bookDialog"><form id="bookForm" method="dialog">
+  <div class="dialog-heading"><div><p class="eyebrow">ТВОЯ БИБЛИОТЕКА</p><h2 id="dialogTitle">Новая книга</h2></div><button type="button" class="icon-button close-button" id="closeDialog">×</button></div>
+  <input type="hidden" id="bookId" />
+  <div class="cover-editor"><div id="coverPreview" class="cover-preview">📖</div><div><b>Обложка</b><p>Выбери фотографию из галереи телефона.</p><button type="button" class="secondary-button" id="pickCoverBtn">Выбрать фото</button><button type="button" class="text-button hidden" id="removeCoverBtn">Убрать обложку</button></div></div>
+  <label>Название книги <input id="titleInput" maxlength="120" required placeholder="Например, Маленький принц" /></label>
+  <label>Автор <input id="authorInput" maxlength="100" placeholder="Имя автора" /></label>
+  <div class="form-row"><label>Всего страниц <input id="pagesInput" type="number" min="0" step="1" placeholder="180" /></label><label>Прочитано <input id="progressInput" type="number" min="0" step="1" value="0" /></label></div>
+  <label>Статус <select id="statusInput"><option value="want">Хочу прочитать</option><option value="reading">Читаю</option><option value="read">Прочитано</option><option value="paused">Отложено</option><option value="dropped">Брошено</option></select></label>
+  <div class="form-row"><label>Жанр <input id="genreInput" maxlength="60" placeholder="Например, фэнтези" /></label><label>Оценка <input id="ratingInput" type="number" min="1" max="5" step="0.1" placeholder="1–5" /></label></div>
+  <label>Заметки и цитаты <textarea id="notesInput" rows="4" maxlength="5000" placeholder="Впечатления, мысли, любимые цитаты…"></textarea></label>
+  <div class="dialog-actions"><button type="button" class="secondary-button hidden" id="deleteBookBtn">Удалить</button><span class="action-spacer"></span><button type="button" class="secondary-button" id="cancelBtn">Отмена</button><button type="submit" class="primary-button">Сохранить</button></div>
+</form></dialog>
+<dialog id="settingsDialog"><div class="settings-content"><div class="dialog-heading"><div><p class="eyebrow">BOOKNEST</p><h2>Настройки и данные</h2></div><button class="icon-button close-button" id="closeSettings">×</button></div>
+  <section class="settings-card"><h3>Резервная копия</h3><p class="muted">ZIP содержит книги, прогресс, заметки и фотографии обложек.</p><div class="settings-actions"><button class="secondary-button" id="exportZipBtn">Экспортировать ZIP</button><label class="file-button secondary-button">Импортировать ZIP<input type="file" id="importZipInput" accept=".zip,application/zip" hidden /></label></div></section>
+  <section class="settings-card"><h3>Хранилище</h3><p class="muted">Книги хранятся в локальной базе SQLite. Фотографии обложек копируются во внутреннюю папку приложения — после этого оригиналы можно удалить из галереи. Данные остаются на устройстве.</p><button class="text-button" id="exportJsonBtn">Экспортировать данные JSON</button></section>
+  <p class="small-note">Приложение работает офлайн. Резервные копии создаются вручную в ZIP-файл.</p>
+</div></dialog>
+<div id="toast" class="toast" role="status"></div>
+<script type="module" src="/main.js"></script>
+</body></html>

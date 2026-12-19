@@ -1,0 +1,7 @@
+FriendMediaPathsSmoke: PASSED (Kotlin JVM)
+FriendBookOffer compilation: PASSED (Kotlin JVM)
+Supabase SQL: inspected, NOT run on a live server
+Android build: NOT run (Android SDK and wrapper JAR unavailable)
+Storage / friend permissions: requires two-account Supabase integration test
+Cloud cover recovery: existing V3 upload/download remains enabled
+Spine recovery: downloads after fresh cloud library records appear

@@ -1,0 +1,17 @@
+Booksty 3.3.3 static checks
+
+PASS: only one page counter displayed, in footer
+PASS: former top page counter absent
+PASS: book percentage absent from reader UI
+PASS: footer counter centered
+PASS: footer follows reading content
+PASS: counter setting read and written
+PASS: completion still available when page counter hidden
+PASS: page and continuous modes unchanged
+PASS: version updated
+PASS: Gradle wrapper setup still present
+PASS: new changelog and install instructions present
+PASSED 11 static contract checks
+
+Not performed: full Gradle/Android SDK build and runtime testing on device.
+The Gradle wrapper files are installed via SETUP-GRADLE-WRAPPER.cmd on Windows, not bundled as unverified binaries.

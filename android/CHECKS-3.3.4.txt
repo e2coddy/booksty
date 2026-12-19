@@ -1,0 +1,22 @@
+Booksty Android 3.3.4 — checks completed 2026-12-17
+
+PASS 1 — Kotlin FB2 rich layout compiled with kotlinc 1.9.0, executed against generated pages.
+PASS 2 — Original text fully reconstructed from rendered text elements.
+PASS 3 — Image anchors at page 0, page boundary, multiple same-offset images and final text offset appear once, in source order.
+PASS 4 — Chapter divider mapped once without introducing any characters into FB2 text.
+PASS 5 — Existing bookmark offset and virtual page boundaries unchanged by image/style metadata.
+PASS 6 — Existing completed-page credit calculation unchanged.
+PASS 7 — Production FB2 parser compiled/executed with Android/XMLPull test adapters on JVM. Illustrations from <image l:href> and <binary> are extracted.
+PASS 8 — Title, italic, bold and Cyrillic body parsed from FB2 XML.
+PASS 9 — FB2 ZIP with image binary parsed with the same text and image bytes as the plain FB2.
+PASS 10 — New parser returns identical plain text and virtual pages to the original 3.3.3 parser on the synthetic and illustrated fixtures.
+PASS 11 — Picture-only FB2 has one virtual page with a zero-width text anchor.
+PASS 12 — Original included full illustrative FB2 test fixture parses 2 images, 1 chapter break, title, bold, italic and epigraph.
+PASS 13 — Existing Gradle 9.3.1 checksum-verified setup/build scripts remain included; versionCode is 43.
+
+New Android Studio JUnit tests provided: app/src/test/java/com/example/data/reader/Fb2RichParserTest.kt.
+
+NOT VERIFIED: Full Android Gradle compilation, Robolectric/JUnit run in Android Studio, real device image rendering, saved handwriting position, large-book stress tests, APK installation, signature.
+Environment lacks Android SDK and Gradle wrapper runtime; no APK built. Official wrapper is downloaded on Windows by SETUP-GRADLE-WRAPPER.cmd.
+
+Limits: max 180 image references, max 6MiB per decoded embedded image, 24MiB images total. Inline images are displayed as block-level images at the corresponding text anchor. GIF first frame only. SVG and advanced FB2 typesetting/footnotes are not supported.

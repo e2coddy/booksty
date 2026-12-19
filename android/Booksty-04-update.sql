@@ -1,0 +1,13 @@
+begin;
+alter table public.privacy_settings add column if not exists show_reading boolean not null default true;
+create table if not exists public.current_reading(user_id uuid primary key references public.profiles(id) on delete cascade, books jsonb not null default '[]' check(jsonb_typeof(books)='array'));
+alter table public.current_reading enable row level security;
+revoke all on public.current_reading from public, anon, authenticated;
+grant select,insert,update on public.current_reading to authenticated;
+create policy reading_own on public.current_reading for all to authenticated using(user_id=auth.uid()) with check(user_id=auth.uid());
+create or replace function public.can_share(u uuid, kind text) returns boolean language sql stable security definer set search_path='' as $$ select u=auth.uid() or (public.are_friends(u,auth.uid()) and coalesce((select case when kind='stats' then show_stats when kind='pets' then show_pets when kind='reading' then show_reading else false end from public.privacy_settings where user_id=u),false)) $$;
+create policy reading_friend on public.current_reading for select to authenticated using(public.can_share(user_id,'reading'));
+create or replace function public.find_booksty_email(email_query text) returns table(id uuid) language sql stable security definer set search_path='' as $$ select p.id from public.profiles p join auth.users u on u.id=p.id where auth.uid() is not null and p.id<>auth.uid() and lower(u.email)=lower(btrim(email_query)) limit 1 $$;
+revoke all on function public.find_booksty_email(text) from public, anon;
+grant execute on function public.find_booksty_email(text) to authenticated;
+commit;

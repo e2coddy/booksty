@@ -1,0 +1,12 @@
+Booksty 3.2.1 ONE-STEP: STRUCTURAL CHECKS
+
+[PASS] Full Android project, not a patch
+[PASS] 3.2.0 FB2 reader sources are present in 3.2.1
+[PASS] 3.2.1 resume and reread logic sources are present
+[PASS] 3.1.4 and 3.2.1 applicationId matches
+[PASS] versionCode upgrade 36 -> 38
+[PASS] Room DB schema unchanged from 3.1.4
+[PASS] Import UI, Home continue action, credit handler and reader present
+[NOT RUN] Android compilation (SDK and Gradle unavailable)
+[NOT RUN] Kotlin CLI tests (compiler timed out)
+[NOT RUN] On-device update or FB2 manual tests

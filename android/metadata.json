@@ -1,0 +1,6 @@
+{
+  "name": "Booksty",
+  "description": "Личный офлайн-трекер книг с локальным хранением обложек, статистикой, ZIP-бэкапами и лавандовым дракончиком",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

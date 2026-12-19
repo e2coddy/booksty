@@ -1,0 +1,31 @@
+Booksty 3.3.5 - verification notes (Android source release)
+
+PASS - FB2 chapter headings and section fallbacks are converted to real virtual page indices.
+PASS - First page remains available when the FB2 has no chapter metadata.
+PASS - Forward quick-jump uses a monotonic exclusive high-water page boundary.
+PASS - Backward and repeat jumps are ignored by the additional XP credit guard.
+PASS - Full-jump indices are clamped to existing page count.
+PASS - Kotlin pure-logic test compiled and ran on JVM (Fb2Paging + CheckFb2ContentsAndJumps).
+PASS - Static structure verified: table-of-contents button before pen, slider commits only on release.
+PASS - Static structure verified: separate Aa slider switch, bottom page count, Aa page preview.
+PASS - Static structure verified: both page and continuous reading modes use the same progress API.
+PASS - Archived Android files, Gradle setup/build scripts and JUnit tests; ZIP integrity passed.
+
+NOT VERIFIED - Android/Jetpack Compose build (Android SDK is absent; the Android Gradle plugin could not be resolved during assembleDebug).
+NOT VERIFIED - Actual PocketBook (out of scope), live Android UI gestures, cloud sync, production XP on device, release APK signing.
+This archive contains source files, not a prebuilt APK. The official Wrapper JAR and launchers are now included; separate setup is no longer needed.
+
+
+Full Gradle Wrapper packaging checks:
+PASS - Official Gradle 9.3.1 JAR downloaded; SHA-256 matched the Gradle-published checksum.
+PASS - Official Gradle 9.3.1 distribution downloaded for local verification; SHA-256 matched the pinned checksum.
+PASS - ./gradlew --version actually ran successfully (Gradle 9.3.1, JDK 21).
+PASS - Official Windows and Unix Gradle launch scripts bundled.
+PASS - Removed unused Foojay JDK provisioning settings plugin; project uses installed JDK.
+PASS - Existing application source and application build configuration unchanged.
+NOT VERIFIED - :app:assembleDebug: com.android.application 9.1.1 plugin could not be resolved by Gradle in this execution environment; Android SDK also absent. No APK produced.
+The Gradle distribution itself and Maven dependencies are not bundled; they download automatically when needed.
+
+Memory fix: root Gradle heap increased from 2 GB to 4 GB; workers limited to 2. Android APK build and resolution of reported heap error not verified on the target computer.
+
+Signing fix: app debug builds prefer a supplied root debug.keystore; otherwise use standard AGP debug signing configuration. Build script no longer generates a different project key by default. Release signing configuration and app sources unchanged. No signing key bundled. Actual debug APK generation and app update signature remain unverified.

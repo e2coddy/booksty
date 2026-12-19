@@ -1,0 +1,17 @@
+# Android
+android/app/build/
+android/.gradle/
+android/.idea/
+*.jks
+*.keystore
+local.properties
+*.apk
+
+# Secrets
+.env
+.env.local
+google-services.json
+
+# OS
+.DS_Store
+Thumbs.db
